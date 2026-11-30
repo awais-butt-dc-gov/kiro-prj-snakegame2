@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101820;
+  color: #f5f7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1d3a4d, #101820 70%);
+}
+
+.game {
+  width: min(92vw, 680px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 7vw, 3rem);
+}
+
+.scoreboard,
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.scoreboard p {
+  min-width: 110px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #536878;
+  border-radius: 8px;
+  text-align: center;
+  background: #172733;
+}
+
+.status {
+  min-height: 24px;
+  margin: 0;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.board-frame {
+  width: min(90vw, 600px);
+  aspect-ratio: 1;
+  border: 3px solid #73d2de;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0b1218;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #73d2de;
+  color: #101820;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+button:focus-visible {
+  background: #b6edf2;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.direction-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 8px;
+}
+
+.direction-pad button[data-direction="up"] { grid-area: up; }
+.direction-pad button[data-direction="left"] { grid-area: left; }
+.direction-pad button[data-direction="down"] { grid-area: down; }
+.direction-pad button[data-direction="right"] { grid-area: right; }
+
+@media (min-width: 700px) and (pointer: fine) {
+  .direction-pad {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+  }
+}
